@@ -2,7 +2,14 @@
 
 ## 2027-01-01, noche (Claude) · Hoy rediseñado, por validar, y web nueva — retomar aquí
 
-**Lo más nuevo (manda sobre lo de abajo):** tableros `4-primer-dia.png` y `5-otros-dias.png`, en espera del sí de Parco. Su regla: lo que
+**Última vuelta (manda sobre todo lo de abajo), en espera del sí de Parco:** tableros `6-primer-dia.png`, `7-mi-patio-y-menus.png` y `8-otros-dias.png`.
+Le gustaron las pantallas completas y el panel. Cambios: fuera la ola de puntos (fea); el escaneo es una luz de color multiplicada que pasa por cada
+platillo, como cámara de seguridad; las pantallas completas se cierran con tache arriba a la derecha y llevan una sola acción; «Fijar menú» (la misma
+palabra que en Listas; Jev: Siempre es igual 38, Fijar 37, Anclar 14); subtítulos que dicen un dato; ícono nuevo del menú, una hoja con precios (Jev: hoja 45, libro
+31, pizarrón 25, cubiertos 0). Al construir: dibujar la hoja en `PatioGiros`, y quitar el «2026 ·» que sale en Menús en los de esta semana. Web: todo en retícula
+de 12 (`--col`, `--g`, `--aire`) y gráficas de hebras que dicen su hora al pasar el cursor.
+
+**Vuelta anterior:** tableros `4-primer-dia.png` y `5-otros-dias.png`, en espera del sí de Parco. Su regla: lo que
 acompaña va en pantallas completas, una vez cada una («Ya estás en el mapa.», «¿Hoy lo mismo?», «Tu menú se queda puesto.», «18 personas ya te
 vieron.»); Hoy es el panel con números y gráficas, igual para todos y sin filas de «qué hacer». En el mapa va el negocio con sus datos, no el menú.
 El escaneo lleva una ola de puntos encima de la foto, como ChatGPT al crear una imagen. Web: letras, pesos e imágenes más chicos.

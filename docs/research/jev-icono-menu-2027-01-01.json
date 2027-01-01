@@ -1,0 +1,6474 @@
+{
+ "estudio": {
+  "nombre": "icono-menu",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden ese día y la gente cercana lo ve en un mapa y va al lugar.",
+   "comensal": "Una app mexicana de celular que muestra qué venden hoy las fondas, taquerías y cafeterías de la Ciudad de México. Estás viendo su página web y todavía no la has descargado."
+  },
+  "preguntas": [
+   {
+    "id": "p01_icono",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Un tenedor y un cuchillo cruzados.",
+     "b": "Un libro abierto, el mismo dibujo que tiene la sección «Menús» de la app.",
+     "c": "Una hoja con renglones y precios, como un menú de mesa.",
+     "d": "Un pizarrón de fonda con renglones escritos."
+    },
+    "texto": "En tu pantalla de hoy hay un renglón con tu menú publicado. ¿Con cuál de los dibujos de las `opciones` entiendes más rápido que ahí está tu menú?"
+   },
+   {
+    "id": "p02_confunde",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Un tenedor y un cuchillo cruzados.",
+     "b": "Un libro abierto, el mismo dibujo que tiene la sección «Menús» de la app.",
+     "c": "Una hoja con renglones y precios, como un menú de mesa.",
+     "d": "Un pizarrón de fonda con renglones escritos."
+    },
+    "texto": "En tu pantalla de hoy hay un renglón con tu menú publicado. ¿Cuál de los dibujos de las `opciones` podrías confundir más con otra cosa?"
+   },
+   {
+    "id": "p03_nombre",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Fijar menú",
+     "b": "Anclar menú",
+     "c": "Siempre es igual",
+     "d": "Dejar puesto"
+    },
+    "texto": "Tu menú es el mismo todos los días y quieres que se quede publicado sin volver a hacerlo. ¿Cuál de los botones de las `opciones` entiendes mejor?"
+   },
+   {
+    "id": "p04_sub_fijo",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Sale todos los días que abres.",
+     "b": "Se ve hasta que lo cambies.",
+     "c": "Cámbialo cuando quieras en Menús.",
+     "d": "Ninguno: con el título basta."
+    },
+    "texto": "Tocaste el botón y tu menú se quedó publicado todos los días. La pantalla dice «Tu menú quedó fijo.» ¿Qué renglón de las `opciones` prefieres leer debajo?"
+   },
+   {
+    "id": "p05_sub_vieron",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Tu mejor hora: 13:00 a 14:00.",
+     "b": "La mayoría llegó a la hora de la comida.",
+     "c": "En tus primeros dos días.",
+     "d": "Ninguno: con el título y la gráfica basta."
+    },
+    "texto": "Abres la app y una pantalla completa dice «18 personas ya te vieron.» con una gráfica de las horas del día. ¿Qué renglón de las `opciones` prefieres leer debajo?"
+   }
+  ]
+ },
+ "vueltas": 4,
+ "panel": {
+  "fondera_1": {
+   "id": "fondera_1",
+   "grupo": "negocio",
+   "subgrupo": "fondera",
+   "peso": 1,
+   "descripcion": "una señora de 52 años con una fonda de menú del día en la Doctores; cambia los guisados cada día"
+  },
+  "fondera_2": {
+   "id": "fondera_2",
+   "grupo": "negocio",
+   "subgrupo": "fondera",
+   "peso": 1,
+   "descripcion": "una cocinera de 60 años con una fonda de menú del día en Iztapalapa que atiende con su hija"
+  },
+  "fondera_3": {
+   "id": "fondera_3",
+   "grupo": "negocio",
+   "subgrupo": "fondera",
+   "peso": 1,
+   "descripcion": "un señor de 57 años con una fonda de menú del día en Azcapotzalco, con celular básico"
+  },
+  "fondera_4": {
+   "id": "fondera_4",
+   "grupo": "negocio",
+   "subgrupo": "fondera",
+   "peso": 1,
+   "descripcion": "una mujer de 46 años con una fonda de menú del día en la GAM que se llena a la hora de la comida"
+  },
+  "fondera_5": {
+   "id": "fondera_5",
+   "grupo": "negocio",
+   "subgrupo": "fondera",
+   "peso": 1,
+   "descripcion": "una señora de 39 años que heredó una fonda de menú del día en Coyoacán y usa bien el celular"
+  },
+  "cocina_economica_1": {
+   "id": "cocina_economica_1",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 1,
+   "descripcion": "una mujer de 45 años con una cocina económica junto a oficinas en Benito Juárez; cambia la comida cada día"
+  },
+  "cocina_economica_2": {
+   "id": "cocina_economica_2",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 1,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan; cambia la comida cada día"
+  },
+  "cocina_economica_3": {
+   "id": "cocina_economica_3",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 1,
+   "descripcion": "una señora de 55 años con una cocina económica cerca de un hospital en Venustiano Carranza"
+  },
+  "cocina_economica_4": {
+   "id": "cocina_economica_4",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 1,
+   "descripcion": "una señora de 63 años con una cocina económica en Tláhuac que casi no teclea"
+  },
+  "cocina_economica_5": {
+   "id": "cocina_economica_5",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 1,
+   "descripcion": "un señor de 48 años con una cocina económica para llevar en Miguel Hidalgo"
+  },
+  "taquero_fijo_1": {
+   "id": "taquero_fijo_1",
+   "grupo": "negocio",
+   "subgrupo": "taquero_fijo",
+   "peso": 1,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa; su carta es la misma todos los días"
+  },
+  "taquero_fijo_2": {
+   "id": "taquero_fijo_2",
+   "grupo": "negocio",
+   "subgrupo": "taquero_fijo",
+   "peso": 1,
+   "descripcion": "un taquero de 50 años de tacos al pastor en Álvaro Obregón, con carta fija, que casi no usa apps"
+  },
+  "taquero_fijo_3": {
+   "id": "taquero_fijo_3",
+   "grupo": "negocio",
+   "subgrupo": "taquero_fijo",
+   "peso": 1,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac, con los mismos sabores siempre"
+  },
+  "taquero_fijo_4": {
+   "id": "taquero_fijo_4",
+   "grupo": "negocio",
+   "subgrupo": "taquero_fijo",
+   "peso": 1,
+   "descripcion": "un taquero de 44 años con un local de suadero en la GAM y carta fija"
+  },
+  "taquero_fijo_5": {
+   "id": "taquero_fijo_5",
+   "grupo": "negocio",
+   "subgrupo": "taquero_fijo",
+   "peso": 1,
+   "descripcion": "un taquero de 31 años de birria en Azcapotzalco, con carta fija, que usa mucho el celular"
+  },
+  "cafeteria_fija_1": {
+   "id": "cafeteria_fija_1",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria_fija",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma, con carta fija"
+  },
+  "cafeteria_fija_2": {
+   "id": "cafeteria_fija_2",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria_fija",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería de dos sucursales en Benito Juárez, con carta fija"
+  },
+  "cafeteria_fija_3": {
+   "id": "cafeteria_fija_3",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria_fija",
+   "peso": 1,
+   "descripcion": "una señora de 54 años con una cafetería de barrio en Coyoacán, con la misma carta todo el año"
+  },
+  "cafeteria_fija_4": {
+   "id": "cafeteria_fija_4",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria_fija",
+   "peso": 1,
+   "descripcion": "un joven de 25 años que abrió una barra de café en la Narvarte, con carta fija"
+  },
+  "cafeteria_fija_5": {
+   "id": "cafeteria_fija_5",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria_fija",
+   "peso": 1,
+   "descripcion": "un dueño de 47 años de una cafetería junto a una universidad en Tlalpan, con carta fija"
+  },
+  "restaurantera_fija_1": {
+   "id": "restaurantera_fija_1",
+   "grupo": "negocio",
+   "subgrupo": "restaurantera_fija",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años de Coyoacán con seis empleados y una carta fija bien hecha, con fotos y precios"
+  },
+  "restaurantera_fija_2": {
+   "id": "restaurantera_fija_2",
+   "grupo": "negocio",
+   "subgrupo": "restaurantera_fija",
+   "peso": 1,
+   "descripcion": "una restaurantera de 58 años de la Condesa cuya carta fija está diseñada y casi nunca cambia"
+  },
+  "restaurantera_fija_3": {
+   "id": "restaurantera_fija_3",
+   "grupo": "negocio",
+   "subgrupo": "restaurantera_fija",
+   "peso": 1,
+   "descripcion": "un restaurantero de 53 años de Miguel Hidalgo con quince empleados y una carta fija ya impresa"
+  },
+  "restaurantera_fija_4": {
+   "id": "restaurantera_fija_4",
+   "grupo": "negocio",
+   "subgrupo": "restaurantera_fija",
+   "peso": 1,
+   "descripcion": "una restaurantera de 36 años de comida oaxaqueña en la Roma, con carta fija cuidada"
+  },
+  "restaurantera_fija_5": {
+   "id": "restaurantera_fija_5",
+   "grupo": "negocio",
+   "subgrupo": "restaurantera_fija",
+   "peso": 1,
+   "descripcion": "un restaurantero de 41 años de mariscos en la GAM, con carta fija completa y ordenada"
+  },
+  "vende_desde_casa_1": {
+   "id": "vende_desde_casa_1",
+   "grupo": "negocio",
+   "subgrupo": "vende_desde_casa",
+   "peso": 1,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "vende_desde_casa_2": {
+   "id": "vende_desde_casa_2",
+   "grupo": "negocio",
+   "subgrupo": "vende_desde_casa",
+   "peso": 1,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "vende_desde_casa_3": {
+   "id": "vende_desde_casa_3",
+   "grupo": "negocio",
+   "subgrupo": "vende_desde_casa",
+   "peso": 1,
+   "descripcion": "un hombre de 33 años que cocina desde su departamento en Iztacalco y vende por encargo"
+  },
+  "vende_desde_casa_4": {
+   "id": "vende_desde_casa_4",
+   "grupo": "negocio",
+   "subgrupo": "vende_desde_casa",
+   "peso": 1,
+   "descripcion": "una señora de 61 años que vende guisados desde la ventana de su casa en Tláhuac"
+  },
+  "vende_desde_casa_5": {
+   "id": "vende_desde_casa_5",
+   "grupo": "negocio",
+   "subgrupo": "vende_desde_casa",
+   "peso": 1,
+   "descripcion": "una estudiante de 24 años que vende comidas desde casa en Coyoacán algunos días de la semana"
+  }
+ },
+ "respuestas": {
+  "fondera_1": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.265,
+      "c": 0.34,
+      "d": 0.395
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0575,
+      "b": 0.4125,
+      "c": 0.37749999999999995,
+      "d": 0.1525
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.405,
+      "b": 0.135,
+      "c": 0.4075,
+      "d": 0.052500000000000005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.09,
+      "b": 0.10500000000000001,
+      "c": 0.8049999999999999,
+      "d": 0.0
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.5125000000000001,
+      "c": 0.04,
+      "d": 0.0725
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "fondera_2": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.105,
+      "c": 0.35000000000000003,
+      "d": 0.5449999999999999
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.08249999999999999,
+      "b": 0.445,
+      "c": 0.30250000000000005,
+      "d": 0.17
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.30499999999999994,
+      "b": 0.15,
+      "c": 0.41000000000000003,
+      "d": 0.135
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.14250000000000002,
+      "b": 0.1175,
+      "c": 0.735,
+      "d": 0.005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.355,
+      "b": 0.5325,
+      "c": 0.0325,
+      "d": 0.08
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "fondera_3": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.08499999999999999,
+      "c": 0.415,
+      "d": 0.5
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.12000000000000001,
+      "b": 0.4775,
+      "c": 0.25,
+      "d": 0.1525
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.2525,
+      "b": 0.1075,
+      "c": 0.485,
+      "d": 0.155
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.2025,
+      "b": 0.1875,
+      "c": 0.6025,
+      "d": 0.0075
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.3125,
+      "b": 0.5775,
+      "c": 0.027500000000000004,
+      "d": 0.0825
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "fondera_4": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.25500000000000006,
+      "c": 0.28750000000000003,
+      "d": 0.4574999999999999
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.057499999999999996,
+      "b": 0.4,
+      "c": 0.32,
+      "d": 0.2225
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.2775,
+      "b": 0.1375,
+      "c": 0.405,
+      "d": 0.18000000000000002
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.135,
+      "b": 0.1475,
+      "c": 0.715,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.245,
+      "b": 0.6875,
+      "c": 0.017499999999999998,
+      "d": 0.05
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "fondera_5": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.3025,
+      "c": 0.34750000000000003,
+      "d": 0.35
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.08,
+      "b": 0.4525,
+      "c": 0.29000000000000004,
+      "d": 0.1775
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.26,
+      "b": 0.11499999999999999,
+      "c": 0.445,
+      "d": 0.18
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1525,
+      "b": 0.1575,
+      "c": 0.6875,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.4025,
+      "c": 0.04,
+      "d": 0.0675
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cocina_economica_1": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.34750000000000003,
+      "c": 0.39,
+      "d": 0.26
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.049999999999999996,
+      "b": 0.4375,
+      "c": 0.30000000000000004,
+      "d": 0.2125
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.4625,
+      "b": 0.17,
+      "c": 0.2675,
+      "d": 0.09999999999999999
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.07500000000000001,
+      "b": 0.0675,
+      "c": 0.855,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.42499999999999993,
+      "b": 0.46499999999999997,
+      "c": 0.0375,
+      "d": 0.07250000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cocina_economica_2": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.34,
+      "c": 0.36,
+      "d": 0.3
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.07500000000000001,
+      "b": 0.36750000000000005,
+      "c": 0.345,
+      "d": 0.21250000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.4575,
+      "b": 0.21250000000000002,
+      "c": 0.265,
+      "d": 0.065
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.11499999999999999,
+      "b": 0.09,
+      "c": 0.79,
+      "d": 0.005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.525,
+      "b": 0.3825,
+      "c": 0.035,
+      "d": 0.057499999999999996
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cocina_economica_3": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.255,
+      "c": 0.4125,
+      "d": 0.33
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.1075,
+      "b": 0.39,
+      "c": 0.2725,
+      "d": 0.23
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.2425,
+      "b": 0.17250000000000001,
+      "c": 0.4425,
+      "d": 0.1425
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1675,
+      "b": 0.135,
+      "c": 0.695,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.49,
+      "c": 0.030000000000000002,
+      "d": 0.10500000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cocina_economica_4": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.005,
+      "b": 0.20750000000000002,
+      "c": 0.49750000000000005,
+      "d": 0.29
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.115,
+      "b": 0.47500000000000003,
+      "c": 0.265,
+      "d": 0.14500000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.3325,
+      "b": 0.105,
+      "c": 0.4375,
+      "d": 0.125
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1775,
+      "b": 0.1725,
+      "c": 0.64,
+      "d": 0.01
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.2325,
+      "b": 0.49500000000000005,
+      "c": 0.022500000000000003,
+      "d": 0.25
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cocina_economica_5": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.385,
+      "c": 0.42000000000000004,
+      "d": 0.195
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0675,
+      "b": 0.465,
+      "c": 0.29,
+      "d": 0.1775
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.3925,
+      "b": 0.15,
+      "c": 0.3675,
+      "d": 0.09
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.14250000000000002,
+      "b": 0.1375,
+      "c": 0.7175,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.47,
+      "b": 0.4125,
+      "c": 0.030000000000000002,
+      "d": 0.0875
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "taquero_fijo_1": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.265,
+      "c": 0.465,
+      "d": 0.27
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.06749999999999999,
+      "b": 0.3825,
+      "c": 0.3375,
+      "d": 0.2125
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.20249999999999999,
+      "b": 0.0975,
+      "c": 0.49000000000000005,
+      "d": 0.21
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.3325,
+      "b": 0.12,
+      "c": 0.5275,
+      "d": 0.02
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.445,
+      "b": 0.395,
+      "c": 0.030000000000000002,
+      "d": 0.13
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "taquero_fijo_2": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.005,
+      "b": 0.14250000000000002,
+      "c": 0.435,
+      "d": 0.4175
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0425,
+      "b": 0.4875,
+      "c": 0.30000000000000004,
+      "d": 0.17
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.305,
+      "b": 0.08750000000000001,
+      "c": 0.5599999999999999,
+      "d": 0.0475
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1925,
+      "b": 0.145,
+      "c": 0.6275,
+      "d": 0.035
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.34750000000000003,
+      "b": 0.4525,
+      "c": 0.0325,
+      "d": 0.1675
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "taquero_fijo_3": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.22499999999999998,
+      "c": 0.38250000000000006,
+      "d": 0.38999999999999996
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.05500000000000001,
+      "b": 0.4225,
+      "c": 0.30000000000000004,
+      "d": 0.22249999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.3125,
+      "b": 0.16749999999999998,
+      "c": 0.36750000000000005,
+      "d": 0.1525
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.2575,
+      "b": 0.13999999999999999,
+      "c": 0.5800000000000001,
+      "d": 0.022500000000000003
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.5775,
+      "b": 0.29250000000000004,
+      "c": 0.055,
+      "d": 0.075
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "taquero_fijo_4": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.235,
+      "c": 0.5249999999999999,
+      "d": 0.2375
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0675,
+      "b": 0.3975000000000001,
+      "c": 0.3125,
+      "d": 0.22249999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.35000000000000003,
+      "b": 0.1375,
+      "c": 0.4175,
+      "d": 0.095
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.35750000000000004,
+      "b": 0.1075,
+      "c": 0.5,
+      "d": 0.035
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.405,
+      "b": 0.41500000000000004,
+      "c": 0.04000000000000001,
+      "d": 0.14
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "taquero_fijo_5": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0075,
+      "b": 0.3675,
+      "c": 0.42000000000000004,
+      "d": 0.20500000000000002
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.4325,
+      "c": 0.335,
+      "d": 0.1975
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.315,
+      "b": 0.17750000000000002,
+      "c": 0.3725,
+      "d": 0.135
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.22500000000000003,
+      "b": 0.095,
+      "c": 0.6575,
+      "d": 0.0225
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.41750000000000004,
+      "b": 0.43999999999999995,
+      "c": 0.042499999999999996,
+      "d": 0.1
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cafeteria_fija_1": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.42500000000000004,
+      "c": 0.5175,
+      "d": 0.05499999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.04750000000000001,
+      "b": 0.41000000000000003,
+      "c": 0.345,
+      "d": 0.1975
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.395,
+      "b": 0.15,
+      "c": 0.3025,
+      "d": 0.1525
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.2175,
+      "b": 0.22,
+      "c": 0.535,
+      "d": 0.027500000000000004
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.5275,
+      "b": 0.3025,
+      "c": 0.0625,
+      "d": 0.1075
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cafeteria_fija_2": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.3325,
+      "c": 0.5800000000000001,
+      "d": 0.0875
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0425,
+      "b": 0.505,
+      "c": 0.2625,
+      "d": 0.19
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.4925,
+      "b": 0.115,
+      "c": 0.34750000000000003,
+      "d": 0.045
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.2275,
+      "b": 0.135,
+      "c": 0.6225,
+      "d": 0.015000000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.535,
+      "b": 0.29000000000000004,
+      "c": 0.07250000000000001,
+      "d": 0.10250000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cafeteria_fija_3": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.16749999999999998,
+      "c": 0.6275,
+      "d": 0.20500000000000002
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.06000000000000001,
+      "b": 0.45249999999999996,
+      "c": 0.33,
+      "d": 0.1575
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.34,
+      "b": 0.13999999999999999,
+      "c": 0.4375,
+      "d": 0.0825
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.23000000000000004,
+      "b": 0.16999999999999998,
+      "c": 0.5650000000000001,
+      "d": 0.035
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.3325,
+      "b": 0.49,
+      "c": 0.065,
+      "d": 0.11249999999999999
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cafeteria_fija_4": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.39249999999999996,
+      "c": 0.4875,
+      "d": 0.11750000000000002
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.4275,
+      "c": 0.3225,
+      "d": 0.21500000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.45,
+      "b": 0.2175,
+      "c": 0.265,
+      "d": 0.0675
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.38749999999999996,
+      "b": 0.13,
+      "c": 0.4575,
+      "d": 0.024999999999999998
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.5675000000000001,
+      "b": 0.2875,
+      "c": 0.055,
+      "d": 0.09
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "cafeteria_fija_5": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.27,
+      "c": 0.645,
+      "d": 0.085
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.060000000000000005,
+      "b": 0.39249999999999996,
+      "c": 0.32499999999999996,
+      "d": 0.2225
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.48749999999999993,
+      "b": 0.165,
+      "c": 0.2875,
+      "d": 0.06
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.19,
+      "b": 0.14250000000000002,
+      "c": 0.655,
+      "d": 0.0125
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.485,
+      "b": 0.35250000000000004,
+      "c": 0.04,
+      "d": 0.1225
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "restaurantera_fija_1": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0075,
+      "b": 0.6125,
+      "c": 0.315,
+      "d": 0.065
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.045,
+      "b": 0.4175,
+      "c": 0.315,
+      "d": 0.2225
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.4375,
+      "b": 0.1275,
+      "c": 0.36,
+      "d": 0.07500000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1925,
+      "b": 0.1575,
+      "c": 0.635,
+      "d": 0.015
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.37749999999999995,
+      "b": 0.3925,
+      "c": 0.057499999999999996,
+      "d": 0.1725
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "restaurantera_fija_2": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.47000000000000003,
+      "c": 0.425,
+      "d": 0.10250000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0375,
+      "b": 0.4925,
+      "c": 0.3225,
+      "d": 0.1475
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.4975,
+      "b": 0.1325,
+      "c": 0.32,
+      "d": 0.05
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1925,
+      "b": 0.255,
+      "c": 0.5,
+      "d": 0.052500000000000005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.43,
+      "b": 0.33,
+      "c": 0.0275,
+      "d": 0.2125
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "restaurantera_fija_3": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.49,
+      "c": 0.36000000000000004,
+      "d": 0.14750000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.04,
+      "b": 0.44,
+      "c": 0.31,
+      "d": 0.21
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.36,
+      "b": 0.10500000000000001,
+      "c": 0.4325,
+      "d": 0.10250000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.135,
+      "b": 0.20249999999999999,
+      "c": 0.645,
+      "d": 0.017499999999999998
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.38249999999999995,
+      "b": 0.43,
+      "c": 0.034999999999999996,
+      "d": 0.1525
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "restaurantera_fija_4": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.38249999999999995,
+      "c": 0.5,
+      "d": 0.115
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0625,
+      "b": 0.4325,
+      "c": 0.3025,
+      "d": 0.2025
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.45999999999999996,
+      "b": 0.14500000000000002,
+      "c": 0.35250000000000004,
+      "d": 0.042499999999999996
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1875,
+      "b": 0.195,
+      "c": 0.5974999999999999,
+      "d": 0.02
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.40750000000000003,
+      "b": 0.3875,
+      "c": 0.04,
+      "d": 0.165
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "restaurantera_fija_5": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.49500000000000005,
+      "c": 0.3975,
+      "d": 0.105
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0425,
+      "b": 0.3525,
+      "c": 0.3225,
+      "d": 0.28250000000000003
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.1375,
+      "c": 0.3225,
+      "d": 0.165
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.2125,
+      "b": 0.1775,
+      "c": 0.5725,
+      "d": 0.0375
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.34500000000000003,
+      "b": 0.4325,
+      "c": 0.04,
+      "d": 0.1825
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "vende_desde_casa_1": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.37,
+      "c": 0.515,
+      "d": 0.115
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.08499999999999999,
+      "b": 0.4975,
+      "c": 0.28500000000000003,
+      "d": 0.1325
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.465,
+      "b": 0.1575,
+      "c": 0.32,
+      "d": 0.0575
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1,
+      "b": 0.1475,
+      "c": 0.7525,
+      "d": 0.0
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.5825,
+      "b": 0.3175,
+      "c": 0.0325,
+      "d": 0.0675
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "vende_desde_casa_2": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.1575,
+      "c": 0.5225,
+      "d": 0.32
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.05,
+      "b": 0.515,
+      "c": 0.29,
+      "d": 0.14500000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.46749999999999997,
+      "b": 0.1625,
+      "c": 0.28,
+      "d": 0.09
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.12,
+      "b": 0.1525,
+      "c": 0.725,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.4175,
+      "b": 0.46749999999999997,
+      "c": 0.022500000000000003,
+      "d": 0.0925
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "vende_desde_casa_3": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0025,
+      "b": 0.31,
+      "c": 0.5075000000000001,
+      "d": 0.18
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.0575,
+      "b": 0.4725,
+      "c": 0.3275,
+      "d": 0.14250000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.42500000000000004,
+      "b": 0.16749999999999998,
+      "c": 0.3175,
+      "d": 0.09
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1325,
+      "b": 0.15249999999999997,
+      "c": 0.7124999999999999,
+      "d": 0.0025
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.5475,
+      "b": 0.31749999999999995,
+      "c": 0.0575,
+      "d": 0.0775
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "vende_desde_casa_4": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.1225,
+      "c": 0.4075,
+      "d": 0.47
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "c",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.1,
+      "b": 0.5375,
+      "c": 0.2075,
+      "d": 0.15500000000000003
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.36,
+      "b": 0.1225,
+      "c": 0.45749999999999996,
+      "d": 0.060000000000000005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.1525,
+      "b": 0.135,
+      "c": 0.7075,
+      "d": 0.005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.3425,
+      "b": 0.545,
+      "c": 0.02,
+      "d": 0.0925
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "vende_desde_casa_5": {
+   "elegir": {
+    "p01_icono": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.375,
+      "c": 0.55,
+      "d": 0.07500000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "d",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "p02_confunde": {
+     "probabilidades": {
+      "a": 0.07,
+      "b": 0.485,
+      "c": 0.28,
+      "d": 0.165
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "p03_nombre": {
+     "probabilidades": {
+      "a": 0.3625,
+      "b": 0.1625,
+      "c": 0.35750000000000004,
+      "d": 0.1175
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "d",
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "p04_sub_fijo": {
+     "probabilidades": {
+      "a": 0.10499999999999998,
+      "b": 0.1375,
+      "c": 0.7525,
+      "d": 0.005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "p05_sub_vieron": {
+     "probabilidades": {
+      "a": 0.625,
+      "b": 0.2925,
+      "c": 0.02,
+      "d": 0.0625
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 30,
+   "peso": 30,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.18491666666666667,
+      0.18491666666666667
+     ],
+     "b": [
+      0.14783333333333332,
+      0.14783333333333332
+     ],
+     "c": [
+      0.6523333333333333,
+      0.6523333333333333
+     ],
+     "d": [
+      0.014916666666666667,
+      0.014916666666666667
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.3749166666666667,
+      0.3749166666666667
+     ],
+     "b": [
+      0.14433333333333334,
+      0.14433333333333334
+     ],
+     "c": [
+      0.3766666666666667,
+      0.3766666666666667
+     ],
+     "d": [
+      0.10408333333333333,
+      0.10408333333333333
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.06383333333333334,
+      0.06383333333333334
+     ],
+     "b": [
+      0.4425,
+      0.4425
+     ],
+     "c": [
+      0.30483333333333335,
+      0.30483333333333335
+     ],
+     "d": [
+      0.18883333333333333,
+      0.18883333333333333
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.00175,
+      0.00175
+     ],
+     "b": [
+      0.30516666666666664,
+      0.30516666666666664
+     ],
+     "c": [
+      0.44683333333333336,
+      0.44683333333333336
+     ],
+     "d": [
+      0.24625,
+      0.24625
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.4300833333333333,
+      0.4300833333333333
+     ],
+     "b": [
+      0.41958333333333336,
+      0.41958333333333336
+     ],
+     "c": [
+      0.03866666666666667,
+      0.03866666666666667
+     ],
+     "d": [
+      0.11166666666666666,
+      0.11166666666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 30,
+   "peso": 30,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.18491666666666667,
+      0.18491666666666667
+     ],
+     "b": [
+      0.14783333333333332,
+      0.14783333333333332
+     ],
+     "c": [
+      0.6523333333333333,
+      0.6523333333333333
+     ],
+     "d": [
+      0.014916666666666667,
+      0.014916666666666667
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.3749166666666667,
+      0.3749166666666667
+     ],
+     "b": [
+      0.14433333333333334,
+      0.14433333333333334
+     ],
+     "c": [
+      0.3766666666666667,
+      0.3766666666666667
+     ],
+     "d": [
+      0.10408333333333333,
+      0.10408333333333333
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.06383333333333334,
+      0.06383333333333334
+     ],
+     "b": [
+      0.4425,
+      0.4425
+     ],
+     "c": [
+      0.30483333333333335,
+      0.30483333333333335
+     ],
+     "d": [
+      0.18883333333333333,
+      0.18883333333333333
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.00175,
+      0.00175
+     ],
+     "b": [
+      0.30516666666666664,
+      0.30516666666666664
+     ],
+     "c": [
+      0.44683333333333336,
+      0.44683333333333336
+     ],
+     "d": [
+      0.24625,
+      0.24625
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.4300833333333333,
+      0.4300833333333333
+     ],
+     "b": [
+      0.41958333333333336,
+      0.41958333333333336
+     ],
+     "c": [
+      0.03866666666666667,
+      0.03866666666666667
+     ],
+     "d": [
+      0.11166666666666666,
+      0.11166666666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria_fija": {
+   "n": 5,
+   "peso": 5,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.2505,
+      0.2505
+     ],
+     "b": [
+      0.1595,
+      0.1595
+     ],
+     "c": [
+      0.567,
+      0.567
+     ],
+     "d": [
+      0.023,
+      0.023
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.433,
+      0.433
+     ],
+     "b": [
+      0.1575,
+      0.1575
+     ],
+     "c": [
+      0.328,
+      0.328
+     ],
+     "d": [
+      0.08149999999999999,
+      0.08149999999999999
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.049,
+      0.049
+     ],
+     "b": [
+      0.4375,
+      0.4375
+     ],
+     "c": [
+      0.317,
+      0.317
+     ],
+     "d": [
+      0.1965,
+      0.1965
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.001,
+      0.001
+     ],
+     "b": [
+      0.3175,
+      0.3175
+     ],
+     "c": [
+      0.5715,
+      0.5715
+     ],
+     "d": [
+      0.11000000000000001,
+      0.11000000000000001
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.48950000000000005,
+      0.48950000000000005
+     ],
+     "b": [
+      0.34450000000000003,
+      0.34450000000000003
+     ],
+     "c": [
+      0.05900000000000001,
+      0.05900000000000001
+     ],
+     "d": [
+      0.10700000000000001,
+      0.10700000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 5,
+   "peso": 5,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.1355,
+      0.1355
+     ],
+     "b": [
+      0.12050000000000001,
+      0.12050000000000001
+     ],
+     "c": [
+      0.7394999999999999,
+      0.7394999999999999
+     ],
+     "d": [
+      0.0045,
+      0.0045
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.37750000000000006,
+      0.37750000000000006
+     ],
+     "b": [
+      0.162,
+      0.162
+     ],
+     "c": [
+      0.356,
+      0.356
+     ],
+     "d": [
+      0.1045,
+      0.1045
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.083,
+      0.083
+     ],
+     "b": [
+      0.42700000000000005,
+      0.42700000000000005
+     ],
+     "c": [
+      0.29450000000000004,
+      0.29450000000000004
+     ],
+     "d": [
+      0.1955,
+      0.1955
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.002,
+      0.002
+     ],
+     "b": [
+      0.30700000000000005,
+      0.30700000000000005
+     ],
+     "c": [
+      0.41600000000000004,
+      0.41600000000000004
+     ],
+     "d": [
+      0.275,
+      0.275
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.40549999999999997,
+      0.40549999999999997
+     ],
+     "b": [
+      0.449,
+      0.449
+     ],
+     "c": [
+      0.031,
+      0.031
+     ],
+     "d": [
+      0.1145,
+      0.1145
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fondera": {
+   "n": 5,
+   "peso": 5,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.14450000000000002,
+      0.14450000000000002
+     ],
+     "b": [
+      0.143,
+      0.143
+     ],
+     "c": [
+      0.709,
+      0.709
+     ],
+     "d": [
+      0.0035000000000000005,
+      0.0035000000000000005
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.3,
+      0.3
+     ],
+     "b": [
+      0.129,
+      0.129
+     ],
+     "c": [
+      0.4305,
+      0.4305
+     ],
+     "d": [
+      0.1405,
+      0.1405
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.0795,
+      0.0795
+     ],
+     "b": [
+      0.4375,
+      0.4375
+     ],
+     "c": [
+      0.308,
+      0.308
+     ],
+     "d": [
+      0.175,
+      0.175
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.20249999999999999,
+      0.20249999999999999
+     ],
+     "c": [
+      0.34800000000000003,
+      0.34800000000000003
+     ],
+     "d": [
+      0.4494999999999999,
+      0.4494999999999999
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.3555,
+      0.3555
+     ],
+     "b": [
+      0.5425,
+      0.5425
+     ],
+     "c": [
+      0.0315,
+      0.0315
+     ],
+     "d": [
+      0.07050000000000001,
+      0.07050000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurantera_fija": {
+   "n": 5,
+   "peso": 5,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.184,
+      0.184
+     ],
+     "b": [
+      0.1975,
+      0.1975
+     ],
+     "c": [
+      0.5900000000000001,
+      0.5900000000000001
+     ],
+     "d": [
+      0.028500000000000004,
+      0.028500000000000004
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.426,
+      0.426
+     ],
+     "b": [
+      0.1295,
+      0.1295
+     ],
+     "c": [
+      0.35750000000000004,
+      0.35750000000000004
+     ],
+     "d": [
+      0.08700000000000001,
+      0.08700000000000001
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.0455,
+      0.0455
+     ],
+     "b": [
+      0.42699999999999994,
+      0.42699999999999994
+     ],
+     "c": [
+      0.3145,
+      0.3145
+     ],
+     "d": [
+      0.213,
+      0.213
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.0035000000000000005,
+      0.0035000000000000005
+     ],
+     "b": [
+      0.49000000000000005,
+      0.49000000000000005
+     ],
+     "c": [
+      0.3995,
+      0.3995
+     ],
+     "d": [
+      0.10700000000000001,
+      0.10700000000000001
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.38849999999999996,
+      0.38849999999999996
+     ],
+     "b": [
+      0.3945,
+      0.3945
+     ],
+     "c": [
+      0.039999999999999994,
+      0.039999999999999994
+     ],
+     "d": [
+      0.177,
+      0.177
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taquero_fijo": {
+   "n": 5,
+   "peso": 5,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.273,
+      0.273
+     ],
+     "b": [
+      0.12149999999999998,
+      0.12149999999999998
+     ],
+     "c": [
+      0.5785,
+      0.5785
+     ],
+     "d": [
+      0.027000000000000003,
+      0.027000000000000003
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.29700000000000004,
+      0.29700000000000004
+     ],
+     "b": [
+      0.1335,
+      0.1335
+     ],
+     "c": [
+      0.4415,
+      0.4415
+     ],
+     "d": [
+      0.128,
+      0.128
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.053500000000000006,
+      0.053500000000000006
+     ],
+     "b": [
+      0.4245,
+      0.4245
+     ],
+     "c": [
+      0.31700000000000006,
+      0.31700000000000006
+     ],
+     "d": [
+      0.205,
+      0.205
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.0035000000000000005,
+      0.0035000000000000005
+     ],
+     "b": [
+      0.24699999999999997,
+      0.24699999999999997
+     ],
+     "c": [
+      0.4455,
+      0.4455
+     ],
+     "d": [
+      0.304,
+      0.304
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.4385,
+      0.4385
+     ],
+     "b": [
+      0.399,
+      0.399
+     ],
+     "c": [
+      0.04,
+      0.04
+     ],
+     "d": [
+      0.12250000000000001,
+      0.12250000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/vende_desde_casa": {
+   "n": 5,
+   "peso": 5,
+   "elegir": {
+    "p04_sub_fijo": {
+     "a": [
+      0.122,
+      0.122
+     ],
+     "b": [
+      0.145,
+      0.145
+     ],
+     "c": [
+      0.73,
+      0.73
+     ],
+     "d": [
+      0.003,
+      0.003
+     ]
+    },
+    "p03_nombre": {
+     "a": [
+      0.41600000000000004,
+      0.41600000000000004
+     ],
+     "b": [
+      0.1545,
+      0.1545
+     ],
+     "c": [
+      0.3465,
+      0.3465
+     ],
+     "d": [
+      0.08299999999999999,
+      0.08299999999999999
+     ]
+    },
+    "p02_confunde": {
+     "a": [
+      0.0725,
+      0.0725
+     ],
+     "b": [
+      0.5015,
+      0.5015
+     ],
+     "c": [
+      0.278,
+      0.278
+     ],
+     "d": [
+      0.14800000000000002,
+      0.14800000000000002
+     ]
+    },
+    "p01_icono": {
+     "a": [
+      0.0005,
+      0.0005
+     ],
+     "b": [
+      0.267,
+      0.267
+     ],
+     "c": [
+      0.5005,
+      0.5005
+     ],
+     "d": [
+      0.23199999999999998,
+      0.23199999999999998
+     ]
+    },
+    "p05_sub_vieron": {
+     "a": [
+      0.503,
+      0.503
+     ],
+     "b": [
+      0.388,
+      0.388
+     ],
+     "c": [
+      0.0305,
+      0.0305
+     ],
+     "d": [
+      0.0785,
+      0.0785
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

@@ -14,21 +14,28 @@
   $$('.hoy').forEach((e) => { e.textContent = fecha[0].toUpperCase() + fecha.slice(1); });
   $$('.hoy-corto').forEach((e) => { e.textContent = (fecha[0].toUpperCase() + fecha.slice(1)).replace(/ de \d{4}$/, '').replace(' ', ', '); });
 
-  // Las barras de la app: la mitad de su hora, más fuertes entre más hay, y la de ahora en naranja con su etiqueta.
-  const TONOS = [[0.75, 0.66], [0.45, 0.44], [0.2, 0.28], [0, 0.16]];
-  function grafica(barras, horas, datos, desde, cada) {
-    const tope = Math.max(...datos, 1);
-    return datos.map((n, k) => {
-      const v = n / tope, d = document.createElement('div'), i = document.createElement('i'), e = document.createElement('em'), h = document.createElement('span'), o = TONOS.find((t) => v >= t[0])[1];
-      i.style.height = e.style.bottom = `${Math.max(3, v * 82)}%`; i.style.opacity = o; e.textContent = 'ahora'; d.append(i, e); barras.append(d);
-      h.textContent = (desde + k) % cada ? '' : `${desde + k}:00`; horas.append(h);
-      return { marca(ya) { i.style.background = ya ? 'var(--brasa)' : ''; i.style.opacity = ya ? 1 : o; e.style.opacity = ya ? 1 : 0; } };
+  // Las horas: hebras de luz que se pierden hacia abajo. Al pasar por una, arriba se lee qué dice; al salir, vuelve a la de ahora.
+  function grafica(g, datos, desde, cada, lee) {
+    const tope = Math.max(...datos, 1), barras = document.createElement('div'), horas = document.createElement('div'), [dice, cuando] = ['span', 'span'].map((t) => document.createElement(t)), linea = document.createElement('p');
+    barras.className = 'barras'; horas.className = 'horas'; linea.className = 'dice'; linea.append(dice, cuando); g.append(linea, barras, horas);
+    const palos = datos.map((n, k) => {
+      const d = document.createElement('div'), i = document.createElement('i'), h = document.createElement('span');
+      i.style.height = `${Math.max(5, (n / tope) * 100)}%`; d.append(i); barras.append(d); h.textContent = (desde + k) % cada ? '' : `${desde + k}:00`; horas.append(h); return d;
     });
+    let ya = -1, toca = -1;
+    const pinta = () => {
+      const cual = toca >= 0 ? toca : ya; palos.forEach((d, i) => { d.classList.toggle('ya', i === ya); d.classList.toggle('ve', i === toca); }); barras.classList.toggle('mira', toca >= 0);
+      const [a, b] = lee(cual, desde + cual); dice.textContent = a; cuando.textContent = b; linea.classList.toggle('ya', cual === ya && ya >= 0);
+    };
+    const mira = (e) => { const r = barras.getBoundingClientRect(), i = Math.floor(lim((e.clientX - r.left) / r.width, 0, 0.999) * datos.length); if (i !== toca) { toca = i; pinta(); } };
+    barras.addEventListener('pointermove', mira); barras.addEventListener('pointerdown', mira);
+    for (const t of ['pointerleave', 'pointercancel']) barras.addEventListener(t, () => { toca = -1; pinta(); });
+    pinta(); return (i) => { if (i !== ya) { ya = i; pinta(); } };
   }
   $$('.grafica-chica').forEach((g) => {
-    const b = document.createElement('div'), h = document.createElement('div'); b.className = 'barras'; h.className = 'horas'; g.append(b, h);
-    const desde = +g.dataset.desde, hora = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Mexico_City' });
-    grafica(b, h, g.dataset.n.split(',').map(Number), desde, 4).forEach((p, i) => p.marca(desde + i === hora));
+    const datos = g.dataset.n.split(',').map(Number), desde = +g.dataset.desde, tope = Math.max(...datos), hora = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Mexico_City' });
+    const como = (n) => (n / tope >= 0.75 ? 'Lleno' : n / tope >= 0.4 ? 'Algo lleno' : 'Hay lugar');
+    grafica(g, datos, desde, 4, (i, h) => (i < 0 ? ['Qué tan lleno', ''] : [como(datos[i]), `${h}:00`]))(hora >= desde && hora < desde + datos.length ? hora - desde : -1);
   });
 
   // ── Guía y tapa ──
@@ -65,7 +72,7 @@
 
   // ── Mapa a cada hora ──
   const mapa = $('.mapa'), cCalles = $('.calles'), cPuntos = $('.puntos'), lienzo = cPuntos.getContext('2d');
-  const barras = $('.mapa .barras'), horas = $('.mapa .horas'), rotulos = $('.rotulos'), hora = $('.hora'), min = $('.min'), tablero = $('.tablero');
+  const rotulos = $('.rotulos'), hora = $('.hora'), min = $('.min'), tablero = $('.tablero');
   const DESDE = 8, HASTA = 22;
   let semilla = 7; const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
   // Cuándo abre cada giro: jugos y pan temprano, fondas a la hora de la comida, elotes en la tarde, tacos de noche.
@@ -74,7 +81,9 @@
   const puntos = (window.ESQUINAS || []).map(([x, y]) => { const g = bolsa[Math.floor(azar() * bolsa.length)]; return { x, y, a: g[0] + (azar() - 0.5) * 1.3, c: g[1] + (azar() - 0.5) * 1.5, mio: azar() < 0.11, f: azar() * 6.28, v: 0 }; });
   const abierto = (p, h) => h >= p.a && h < p.c;
   const cuantos = Array.from({ length: HASTA - DESDE + 1 }, (_, i) => puntos.filter((p) => abierto(p, DESDE + i + 0.5)).length);
-  const palos = grafica(barras, horas, cuantos, DESDE, 4);
+  // Lo que se antoja a cada hora.
+  const ANTOJO = ['Jugos', 'Pan dulce', 'Chilaquiles', 'Tortas', 'Antojitos', 'Sopa', 'Comida corrida', 'Pozole', 'Café', 'Elotes', 'Esquites', 'Tamales', 'Quesadillas', 'Tacos', 'Tacos al pastor'];
+  const marca = grafica($('.mapa .grafica'), cuantos, DESDE, 4, (i, h) => (i < 0 ? ['', ''] : [ANTOJO[i], `${h}:00`]));
   // Nombre, lo que tiene, de qué hora a qué hora se lee y en qué parte de la pantalla (escritorio y celular).
   const LUGARES = [
     ['Jugos El Sol', 'Jugo verde, $35', 7, 10.4, [0.6, 0.3], [0.2, 0.34]], ['Pastelería La Nube', 'Concha con nata, $28', 8.2, 11.2, [0.76, 0.56], [0.12, 0.52]],
@@ -106,7 +115,7 @@
     const m5 = Math.floor(h * 12) * 5;
     if (m5 !== hAnt) {
       hAnt = m5; hora.textContent = Math.floor(m5 / 60); min.textContent = String(m5 % 60).padStart(2, '0');
-      palos.forEach((q, i) => q.marca(i === Math.min(HASTA - DESDE, Math.floor(h) - DESDE)));
+      marca(Math.min(HASTA - DESDE, Math.floor(h) - DESDE));
     }
     tablero.style.transform = `translateY(${(1 - abre) * 60}px)`; tablero.style.opacity = abre;
     const k = lienzo; k.setTransform(dpr, 0, 0, dpr, 0, 0); k.clearRect(0, 0, W, H);

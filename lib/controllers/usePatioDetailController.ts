@@ -50,6 +50,8 @@ async function loadLiveMenu(id: string): Promise<FonditaPublicMenu | null> {
 // el tuyo): el de muestra sin menú salía primero y luego cambiaba el precio. En la tienda, los de
 // muestra no existen en el servidor y salen al momento.
 function loadPlace(id: string): Promise<Patio | null> {
+  // «Negocio nuevo» no publica nada y su ejemplo tampoco está en el servidor: sale de aquí, vacío.
+  if (id === 'demo-mi-patio' && isNewBusinessDemo()) return Promise.resolve(getPatioById(id));
   const sample = __DEV__ ? null : getPatioById(id);
   return sample ? Promise.resolve(sample) : fetchFonditaById(id, { throwOnError: true }).then((found) => found ?? getPatioById(id));
 }

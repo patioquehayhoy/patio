@@ -55,16 +55,20 @@
     const o = document.createElement('canvas'); o.width = C.ancho; o.height = C.alto; const c = o.getContext('2d', { willReadFrequently: true }); c.drawImage(cartel, 0, 0, C.ancho, C.alto);
     const luz = c.getImageData(0, 0, C.ancho, C.alto), d = luz.data;
     for (let i = 0; i < d.length; i += 4) { const g = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; for (let j = 0; j < 3; j++) d[i + j] = (g + (d[i + j] - g) * 0.26) * 0.48 + 5; }
-    c.putImageData(luz, 0, 0); apagado = o;
+    c.putImageData(luz, 0, 0); enciende(); apagado = o;
   }
-  // Mientras lee, una ola de puntos de luz recorre la foto, renglón por renglón.
-  function destello(frente, ms, a) {
-    if (a < 0.01) return; k.fillStyle = '#fff';
-    for (let y = 12; y < C.alto; y += 25) for (let x = 12; x < C.ancho; x += 25) {
-      const d = (y + (x - C.ancho / 2) * 0.16 + Math.sin(x / 170 + ms / 700) * 34 - frente) / 190, o = Math.exp(-d * d); if (o < 0.04) continue;
-      k.globalAlpha = a * o * (0.5 + 0.4 * Math.sin(x * 0.9 + y * 1.7 + ms / 260)); k.beginPath(); k.arc(x, y, 2 + 5 * o, 0, 6.3); k.fill();
-    }
-    k.globalAlpha = 1;
+  // La luz de cada renglón, con la orilla suave: la natural del papel y, mientras la cámara lo reconoce, una de color
+  // multiplicada (se pinta el papel y la tinta se queda).
+  const LADO = 44, NITIDO = 0.6; let luces = null;
+  function enciende() {
+    luces = RENGLONES.map((r) => {
+      const w = r.largo + LADO * 2, h = r.alto + LADO * 2, lona = () => { const o = document.createElement('canvas'); o.width = w * NITIDO; o.height = h * NITIDO; const c = o.getContext('2d'); c.scale(NITIDO, NITIDO); return [o, c]; };
+      const [m, a] = lona(); a.shadowColor = '#fff'; a.shadowBlur = 20; a.shadowOffsetX = 3000 * NITIDO; a.fillStyle = '#fff'; a.beginPath(); if (a.roundRect) a.roundRect(LADO - 3000, LADO + 4, r.largo, r.alto - 8, 26); else a.rect(LADO - 3000, LADO + 4, r.largo, r.alto - 8); a.fill();
+      return ['#D6D1C7', '#FF8A5C'].map((color) => {
+        const [o, c] = lona(); c.save(); c.translate(w / 2, h / 2); c.rotate(-r.giro); c.translate(-r.centro[0], -r.centro[1]); c.drawImage(cartel, 0, 0, C.ancho, C.alto); c.restore();
+        c.globalCompositeOperation = 'multiply'; c.fillStyle = color; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0, w, h); return o;
+      });
+    });
   }
   const prepara = () => { if (!apagado && cartel.naturalWidth) (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => { if (!apagado) apaga(); }); };
   cartel.addEventListener('load', prepara); if (cartel.complete) prepara();
@@ -105,12 +109,11 @@
       k.globalAlpha = queda; k.drawImage(cartel, 0, 0, C.ancho, C.alto);
       if (apagado && lee > 0.01) { k.globalAlpha = lee * queda; k.drawImage(apagado, 0, 0, C.ancho, C.alto); }
       // Cada renglón se enciende cuando la cámara lo encuadra.
-      for (const r of RENGLONES) {
-        const a = paso(p, 0.3 + r.i * PASO, 0.33 + r.i * PASO) * lee; if (a < 0.01) continue;
-        k.save(); k.translate(...r.centro); k.rotate(r.giro); k.beginPath(); if (k.roundRect) k.roundRect(-r.largo / 2 - 8, -r.alto / 2 - 4, r.largo + 16, r.alto + 8, 12); else k.rect(-r.largo / 2 - 8, -r.alto / 2 - 4, r.largo + 16, r.alto + 8);
-        k.rotate(-r.giro); k.translate(-r.centro[0], -r.centro[1]); k.clip(); k.globalAlpha = a * queda; k.drawImage(cartel, 0, 0, C.ancho, C.alto); k.restore();
+      if (luces) for (const r of RENGLONES) {
+        const de = 0.3 + r.i * PASO, a = paso(p, de, de + 0.03) * lee, ve = a * (1 - paso(p, de + PASO * 1.1, de + PASO * 2.6)); if (a < 0.01) continue;
+        const w = r.largo + LADO * 2, h = r.alto + LADO * 2; k.save(); k.translate(...r.centro); k.rotate(r.giro);
+        k.globalAlpha = a * queda * 0.85; k.drawImage(luces[r.i][0], -w / 2, -h / 2, w, h); if (ve > 0.01) { k.globalAlpha = ve * queda; k.drawImage(luces[r.i][1], -w / 2, -h / 2, w, h); } k.restore();
       }
-      destello(mezcla(-200, 1800, lim((p - 0.27) / (PASO * 11 + 0.06))), ms, lee);
       k.restore(); k.globalAlpha = 1;
     }
     // El marco: de toda la pantalla al cartel. Lo demás que tiene letras parpadea y se suelta.

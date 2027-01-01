@@ -172,8 +172,8 @@ export default function HoyScreen() {
     : usualNow == null ? null : `${WEEKDAYS[weekday]} normal: ${Math.round(usualNow).toLocaleString('es-MX')}`;
   const statFigures = today ? [
     { label: 'Seguidores', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? today.followersToday.toLocaleString('es-MX') : '' },
-    { label: 'Me gusta', value: today.dishLikesToday, change: '' },
-    { label: 'Reseñas', value: today.reviewsToday, change: '' },
+    { label: weekly ? 'Me gusta hoy' : 'Me gusta', value: today.dishLikesToday, change: '' },
+    { label: weekly ? 'Reseñas hoy' : 'Reseñas', value: today.reviewsToday, change: '' },
   ] : [];
   const [scrubbing, setScrubbing] = useState(false);
   const chartInput = today?.viewsHours ? { hours: today.viewsHours, usual: today.viewsHoursUsual, nowHour: now.getHours(), weekday } : null;
@@ -258,11 +258,11 @@ export default function HoyScreen() {
         </View>
       ) : null}
       </View>
-      {!(percent !== null && against) && !!today && !weekly && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
+      {!(percent !== null && against) && !!today && !weekly && <Text style={s.note}>{noWidow('En una semana podrás comparar tus visitas.')}</Text>}
       {statFigures.length > 0 && (
         <View style={s.stats}>
           {statFigures.map((stat) => (
-            <View key={stat.label} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} más hoy` : ''}`}>
+            <View key={stat.label} style={s.statColumn} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} más hoy` : ''}`}>
               <Text style={s.statLabel}>{stat.label}</Text>
               {/* Lo que creció hoy, como el «↑ 74 %» de arriba: la flecha en acento y el número en gris (Parco, 28 dic 2026). */}
               <View style={s.statRow}>
@@ -285,11 +285,11 @@ export default function HoyScreen() {
       {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
           sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
           de la última vez, que parecía el menú de hoy. */}
-      <GroupLabel>Tu menú</GroupLabel>
+      <GroupLabel>{liveMenu ? 'Tu menú · publicado' : 'Tu menú'}</GroupLabel>
       <Group padded>
         {closedToday && !liveMenu ? (
           <>
-            <MenuHeadline s={s} lead="Hoy cierras." rest="Mañana te vuelven a buscar." />
+            <MenuHeadline s={s} lead="Hoy" rest="no abres." />
             <Text style={s.cardSub}>{noWidow('Avisaste «Hoy no abrimos» a quienes te siguen.')}</Text>
             <View style={s.menuActions}>
               <TextButton label="Sí abro hoy" tone="accent" size={15} busy={reopening} onPress={reopen}
@@ -397,7 +397,6 @@ export default function HoyScreen() {
                 ? `Contesta ${count(pendingReviews, 'reseña', 'reseñas')}`
                 : <Text style={s.sentence}>{noWidowSegments(['Contesta a ', { b: review.name }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}</Text>}
               detail={review ? (pendingReviews > 1 ? `Última: ${review.name}` : count(review.stars, 'estrella', 'estrellas')) : undefined}
-              detailLines={1}
             />
           )}
           {showShare && (
@@ -437,7 +436,7 @@ export default function HoyScreen() {
         {!todos && !activity.length && !!today && (
           <Group>
             <View style={s.padded}>
-              <Text style={s.detail}>{noWidow('Todo tranquilo por ahora. Aquí sale quién te empieza a seguir, qué platillos gustan y lo que te escriben.')}</Text>
+              <Text style={s.detail}>{noWidow('Aquí verás tus nuevos seguidores, me gusta y reseñas.')}</Text>
             </View>
           </Group>
         )}
@@ -516,13 +515,14 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   big: { ...Type.metric, color: c.text, fontVariant: ['tabular-nums'] },
   bigUnit: { ...Type.metricUnit, paddingBottom: 8, color: c.textMute },
   lead: { ...Type.row, fontWeight: '400', color: c.text },
-  compareRow: { marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  compareRow: { marginTop: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 2, height: 24, paddingHorizontal: 8, borderRadius: Radius.tag, borderCurve: 'continuous' },
   pillText: { ...Type.label },
   stats: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 24 },
+  statColumn: { flex: 1, minWidth: 0 },
   statLabel: { ...Type.note, color: c.textSecondary },
   statValue: { ...Type.metricValue, marginTop: 2, color: c.text, fontVariant: ['tabular-nums'] },
-  statRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+  statRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 4 },
   statChange: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 4 },
   statChangeText: { ...Type.note, color: c.textMute },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },

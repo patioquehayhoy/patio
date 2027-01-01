@@ -2,7 +2,18 @@
 
 ## 2027-01-01, noche (Claude) · Hoy rediseñado, por validar, y web nueva — retomar aquí
 
-**Última vuelta (manda sobre todo lo de abajo), en espera del sí de Parco:** tableros `6-primer-dia.png`, `7-mi-patio-y-menus.png` y `8-otros-dias.png`.
+**RETOMAR AQUÍ (1 ene 2027, cierre por tokens).** Parco vio los tableros 6, 7 y 8: «en general se ve bien». Nada de Hoy está construido en la app.
+Lo que pidió después y sigue PENDIENTE, sin empezar:
+1. Quitar «Tu menú quedó fijo.»: que diga que tu menú ya está listo para compartir, con «Compartir menú» como acción. Regla suya: cada pantalla empuja a concluir lo que le conviene a la plataforma.
+2. Web, gráficas (`web/portada.js` `grafica`, `web/portada.css` `.barras i`): quitar el degradado y quizá sumar otras, como la mejor semana.
+3. Web: quitar las esquinas redondas del pliego (creo que es `.hoja`; confirmarlo con él) y separar los títulos de la orilla (subir `--m` en `web/estilos.css`).
+4. Escaneo, en app y web: la foto en blanco y negro mientras lee, para que la luz del encuadre no pelee con el cartel amarillo; otra opción es un pizarrón.
+5. Enseñarle en imagen el flujo de compartir el menú: hoja de compartir, cómo llega a WhatsApp y a qué ficha lleva.
+   Visto en código: `useMenuPreviewController.ts:94`, `share-patio.ts:10`, `share-notice.ts:24` y `share-review.ts:7` mandan `patio://`, que WhatsApp no vuelve enlace; falta una
+   liga https con ficha web y que abra la app si está instalada (`app.json` solo tiene `scheme`, sin dominios asociados). Las hojas del menú salen como imágenes de 9:16 (`lib/share-images.ts`).
+Luego, con su sí, construir Hoy. Prototipo de los tableros: `docs/design/hoy-sin-texto-2027-01-01/prototipo/`.
+
+**Última vuelta:** tableros `6-primer-dia.png`, `7-mi-patio-y-menus.png` y `8-otros-dias.png`.
 Le gustaron las pantallas completas y el panel. Cambios: fuera la ola de puntos (fea); el escaneo es una luz de color multiplicada que pasa por cada
 platillo, como cámara de seguridad; las pantallas completas se cierran con tache arriba a la derecha y llevan una sola acción; «Fijar menú» (la misma
 palabra que en Listas; Jev: Siempre es igual 38, Fijar 37, Anclar 14); subtítulos que dicen un dato; ícono nuevo del menú, una hoja con precios (Jev: hoja 45, libro
